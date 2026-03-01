@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Language Learning | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside>
+            <div class="logo">
+                <i class="fas fa-brain"></i> AI Tutor Pro
+            </div>
+            <nav>
+                <ul>
+                    <li onclick="showSection('dashboard')" class="active"><i class="fas fa-chart-line"></i> Dashboard
+                    </li>
+                    <li onclick="showSection('lessons')"><i class="fas fa-book-open"></i> Lessons</li>
+                    <li onclick="showSection('chat')"><i class="fas fa-comments"></i> AI Tutor Chat</li>
+                    <li onclick="showSection('quiz')"><i class="fas fa-vial"></i> Dynamic Quiz</li>
+                    <li onclick="showSection('speaking')"><i class="fas fa-microphone"></i> Speaking</li>
+                    <li onclick="showSection('auth')"><i class="fas fa-user-circle"></i> Account</li>
+                </ul>
+            </nav>
+            <div style="margin-top: auto; color: var(--text-dim); font-size: 0.8rem; text-align: center;">
+                Level: <span id="user-level-badge" style="color: var(--accent); font-weight: 700;">Intermediate</span>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main>
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active fade-in">
+                <header style="margin-bottom: 3rem;">
+                    <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Welcome back, <span
+                            style="color: var(--primary);">User</span>!</h1>
+                    <p style="color: var(--text-dim);">Ready to improve your English today?</p>
+                </header>
+
+                <div class="grid-stats">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>Quiz Average</span>
+                            <i class="fas fa-star" style="color: #fbbf24;"></i>
+                        </div>
+                        <div class="stat-value">84%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>Lessons Done</span>
+                            <i class="fas fa-check-circle" style="color: var(--accent);"></i>
+                        </div>
+                        <div class="stat-value">12</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>Chat Messages</span>
+                            <i class="fas fa-comment-dots" style="color: var(--primary);"></i>
+                        </div>
+                        <div class="stat-value">158</div>
+                    </div>
+                </div>
+
+                <div
+                    style="background: var(--glass); padding: 2.5rem; border-radius: 24px; border: 1px solid rgba(255,255,255,0.1);">
+                    <h3>Your Progress AI Analysis</h3>
+                    <p style="margin-top: 1rem; color: var(--text-dim); line-height: 1.6;">
+                        Based on your recent interactions, your grammar is improving significantly in 'Past Tense'
+                        usage. However, focus on expanding your vocabulary related to 'Professional Environments'.
+                    </p>
+                    <button style="margin-top: 1.5rem; padding: 0.8rem 2rem;">Full Analytics Report</button>
+                </div>
+            </section>
+
+            <!-- AI Chat Section -->
+            <section id="chat" class="section">
+                <header style="margin-bottom: 2rem;">
+                    <h2>Interactive AI Tutor</h2>
+                    <p style="color: var(--text-dim);">Speak naturally, the AI will correct you and suggest better ways
+                        to say things.</p>
+                </header>
+                <div class="chat-window">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message ai">Hello! I'm your AI Language Tutor. How can I help you practice today?
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input" placeholder="Type a message or sentence...">
+                        <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i> Send</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Section -->
+            <section id="quiz" class="section">
+                <h2>AI Dynamic Quiz</h2>
+                <div id="quiz-container"
+                    style="margin-top: 2rem; background: var(--bg-card); padding: 2rem; border-radius: 20px;">
+                    <p style="color: var(--text-dim);">Generation dynamic questions based on your level...</p>
+                    <button onclick="startQuiz()" style="margin-top: 1rem;">Generate New Quiz</button>
+                </div>
+            </section>
+
+            <!-- Auth Section -->
+            <section id="auth" class="section">
+                <div
+                    style="max-width: 400px; margin: 4rem auto; background: var(--bg-card); padding: 3rem; border-radius: 24px; border: 1px solid rgba(255,255,255,0.1);">
+                    <div id="login-form">
+                        <h2 style="text-align: center; margin-bottom: 2rem;">Login to Account</h2>
+                        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                            <input type="text" placeholder="Email Address" style="width: 100%;">
+                            <input type="password" placeholder="Password"
+                                style="width: 100%; padding: 1rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: white;">
+                            <button style="height: 3.5rem;">Sign In</button>
+                            <p style="text-align: center; font-size: 0.85rem; color: var(--text-dim); cursor: pointer; margin-top: 1rem;"
+                                onclick="toggleAuth('register')">Don't have an account? Register</p>
+                        </div>
+                    </div>
+
+                    <div id="register-form" style="display: none;">
+                        <h2 style="text-align: center; margin-bottom: 2rem;">Create Account</h2>
+                        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                            <input type="text" placeholder="Full Name" style="width: 100%;">
+                            <input type="text" placeholder="Email Address" style="width: 100%;">
+                            <input type="password" placeholder="Password"
+                                style="width: 100%; padding: 1rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: white;">
+                            <button style="height: 3.5rem;">Sign Up</button>
+                            <p style="text-align: center; font-size: 0.85rem; color: var(--text-dim); cursor: pointer; margin-top: 1rem;"
+                                onclick="toggleAuth('login')">Already have an account? Login</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Other sections placeholders -->
+            <section id="lessons" class="section">
+                <header style="margin-bottom: 2rem;">
+                    <h2>Lessons Library</h2>
+                    <p style="color: var(--text-dim);">Pick a lesson based on your current level and interest.</p>
+                </header>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+                    <div class="stat-card" style="cursor: pointer;">
+                        <span
+                            style="background: var(--primary); padding: 4px 10px; border-radius: 8px; font-size: 0.7rem; font-weight: 700;">BEGINNER</span>
+                        <h3 style="margin: 1rem 0;">Greetings & Introductions</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-dim); line-height: 1.5;">Learn how to introduce
+                            yourself and others in formal and informal settings.</p>
+                        <div
+                            style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.8rem;"><i class="fas fa-clock"></i> 15 mins</span>
+                            <i class="fas fa-arrow-right" style="color: var(--primary);"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-card" style="cursor: pointer;">
+                        <span
+                            style="background: #f59e0b; padding: 4px 10px; border-radius: 8px; font-size: 0.7rem; font-weight: 700;">INTERMEDIATE</span>
+                        <h3 style="margin: 1rem 0;">Business Professionalism</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-dim); line-height: 1.5;">Master the art of
+                            emailing and presenting ideas in a corporate environment.</p>
+                        <div
+                            style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.8rem;"><i class="fas fa-clock"></i> 25 mins</span>
+                            <i class="fas fa-arrow-right" style="color: var(--primary);"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-card" style="cursor: pointer;">
+                        <span
+                            style="background: var(--danger); padding: 4px 10px; border-radius: 8px; font-size: 0.7rem; font-weight: 700;">ADVANCED</span>
+                        <h3 style="margin: 1rem 0;">Nuances of Debate</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-dim); line-height: 1.5;">Complex sentence
+                            structures and persuasive rhetoric for advanced speakers.</p>
+                        <div
+                            style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.8rem;"><i class="fas fa-clock"></i> 40 mins</span>
+                            <i class="fas fa-arrow-right" style="color: var(--primary);"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="speaking" class="section">
+                <header style="margin-bottom: 2rem;">
+                    <h2>Speaking Practice</h2>
+                    <p style="color: var(--text-dim);">Record your voice and get instant feedback on your pronunciation.
+                    </p>
+                </header>
+
+                <div
+                    style="background: var(--bg-card); padding: 3rem; border-radius: 24px; border: 1px solid rgba(255,255,255,0.1); text-align: center;">
+                    <div id="record-btn" onclick="toggleRecording()"
+                        style="width: 100px; height: 100px; background: var(--danger); border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s; box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);">
+                        <i id="mic-icon" class="fas fa-microphone" style="font-size: 2.5rem; color: white;"></i>
+                    </div>
+                    <p id="record-status" style="margin-top: 1.5rem; color: var(--text-dim);">Click to start recording
+                    </p>
+
+                    <div id="post-record-actions"
+                        style="display: none; margin-top: 2rem; gap: 1rem; justify-content: center;">
+                        <button onclick="playRecording()" style="background: var(--accent); padding: 0.8rem 1.5rem;"><i
+                                class="fas fa-play"></i> Listen to My Recording</button>
+                        <button id="get-feedback-btn" onclick="requestAIFeedback()"
+                            style="background: var(--primary); padding: 0.8rem 1.5rem;"><i class="fas fa-magic"></i> Get
+                            AI Feedback</button>
+                    </div>
+
+                    <div id="speaking-feedback"
+                        style="margin-top: 3rem; display: none; text-align: left; animation: fadeIn 0.5s;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h4 style="color: var(--accent);">AI Feedback</h4>
+                            <button onclick="playAIVoiceFeedback()"
+                                style="padding: 0.5rem 1rem; font-size: 0.8rem; background: rgba(255,255,255,0.1); border-radius: 8px;"><i
+                                    class="fas fa-volume-up"></i> Listen to AI</button>
+                        </div>
+                        <div
+                            style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px; margin-top: 1rem;">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                                <p id="transcription-text"
+                                    style="font-style: italic; color: var(--text-main); flex: 1;"></p>
+                                <button onclick="playNativeModel()"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.75rem; background: var(--primary); border-radius: 8px; margin-left: 10px;"><i
+                                        class="fas fa-volume-up"></i> Native Model</button>
+                            </div>
+                            <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 1rem 0;">
+                            <p id="feedback-text" style="color: var(--text-dim);"></p>
+                            <div style="margin-top: 1rem; display: flex; align-items: center; gap: 10px;">
+                                <span>Score:</span>
+                                <span id="speaking-score" style="font-weight: 800; color: var(--primary);">0/100</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
